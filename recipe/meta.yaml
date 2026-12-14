@@ -1,5 +1,5 @@
 {% set name = "scanpy" %}
-{% set version = "1.13.0" %}
+{% set version = "1.13.1" %}
 
 package:
   name: {{ name }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 95592e6c6847b0cd62cb776eccabefec8700f3d8836be0c5601b5abdd9f0c89e
+  sha256: 0bfa837f73fdcf56a1c8fb1ce97db8815dde6e0ab32913981ddfecb613bb997a
 
 build:
   noarch: python
