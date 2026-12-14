@@ -1,29 +1,33 @@
-{% set name = "scanpy" %}
-{% set version = "1.13.0" %}
+schema_version: 1
+
+context:
+  name: scanpy
+  version: "1.13.1"
 
 package:
-  name: {{ name }}
-  version: {{ version }}
+  name: ${{ name }}
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 95592e6c6847b0cd62cb776eccabefec8700f3d8836be0c5601b5abdd9f0c89e
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 0bfa837f73fdcf56a1c8fb1ce97db8815dde6e0ab32913981ddfecb613bb997a
 
 build:
+  number: 1
   noarch: python
-  number: 0
-  script: {{ PYTHON }} -m pip install . -vv
-  entry_points:
-    - scanpy = scanpy.cli:console_main
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - scanpy = scanpy.cli:console_main
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - hatchling
     - hatch-vcs
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - anndata >=0.12.14
     - array-api-compat
     - fast-array-utils >=1.5  # accel and sparse extras are numba and scipy
@@ -53,20 +57,23 @@ requirements:
     - umap-learn >=0.5.12
     - zarr >=3.2
 
-test:
-  requires:
-    - python {{ python_min }}
-    - pip
-  imports:
-    - scanpy
-  commands:
-    # - pip check  # https://github.com/conda-forge/tbb-feedstock/issues/119
-    - python -c 'import importlib.metadata as im; print(im.version("scanpy"))'
+tests:
+  - python:
+      imports:
+        - scanpy
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        - pip
+    script:
+      - python -c 'import importlib.metadata as im; print(im.version("scanpy"))'
 
 about:
-  home: https://scverse.org/
   license: BSD-3-Clause
-  license_family: BSD
   license_file: LICENSE
   summary: Single-Cell Analysis in Python. Scales to >1M cells.
   # The remaining entries in this section are optional, but recommended.
@@ -74,8 +81,9 @@ about:
     Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with anndata.
     It includes preprocessing, visualization, clustering, trajectory inference and differential expression testing.
     The Python-based implementation efficiently deals with datasets of more than one million cells.
-  doc_url: https://scanpy.readthedocs.io/
-  dev_url: https://github.com/scverse/scanpy/
+  homepage: https://scverse.org/
+  repository: https://github.com/scverse/scanpy/
+  documentation: https://scanpy.readthedocs.io/
 
 extra:
   recipe-maintainers:
